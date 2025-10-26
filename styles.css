@@ -1,0 +1,54 @@
+/* Liberation War Archive - simple responsive styles */
+:root{
+  --max-width:1100px;
+  --accent:#8b0000;
+  --muted:#6b6b6b;
+  --bg:#faf8f6;
+  --card:#fff;
+}
+*{box-sizing:border-box}
+body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0;background:var(--bg);color:#222;line-height:1.5}
+.container{max-width:var(--max-width);margin:0 auto;padding:1rem}
+.site-header{background:#fff;border-bottom:1px solid #eee}
+.site-header .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:700;margin:0;color:var(--accent)}
+.main-nav a{color:#333;text-decoration:none;margin-left:1rem;padding:.5rem .25rem;border-radius:4px}
+.main-nav a.active, .main-nav a:hover{background:var(--accent);color:#fff}
+.hero{background:linear-gradient(180deg, rgba(139,0,0,0.06), rgba(255,255,255,0));padding:3rem 0}
+.hero-inner{padding:2rem 0}
+.hero h2{font-size:2rem;margin:.2rem 0}
+.lead{color:var(--muted)}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:.6rem 1rem;border-radius:6px;text-decoration:none}
+.btn.secondary{background:#444;margin-left:.5rem}
+.about{padding:2rem 0}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1rem}
+.features article{background:var(--card);padding:1rem;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,0.04)}
+.preview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.preview-grid img{width:100%;height:160px;object-fit:cover;border-radius:6px}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.gallery-grid figure{margin:0;background:var(--card);padding:.5rem;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.gallery-grid img{width:100%;height:220px;object-fit:cover;border-radius:4px;cursor:pointer}
+.gallery-grid figcaption{font-size:.9rem;color:var(--muted);padding-top:.4rem}
+.site-footer{background:#fff;border-top:1px solid #eee;padding:.6rem 0;margin-top:2rem}
+.site-footer .container{display:flex;justify-content:space-between;align-items:center}
+.foot-nav a{margin-left:1rem;color:#666;text-decoration:none}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:2rem;background:rgba(0,0,0,0.7);visibility:hidden;opacity:0;transition:opacity .18s ease, visibility .18s}
+.lightbox.open{visibility:visible;opacity:1}
+.lightbox .lb-image{max-width:90%;max-height:75vh;border-radius:6px;box-shadow:0 6px 30px rgba(0,0,0,0.6)}
+.lightbox .lb-caption{color:#fff;margin-top:.6rem;text-align:center}
+.lb-close{position:absolute;top:1rem;right:1rem;background:transparent;border:0;color:#fff;font-size:2.2rem;cursor:pointer}
+
+/* contact form */
+.contact-page{display:grid;grid-template-columns:1fr 320px;gap:2rem;padding:2rem 0}
+.contact-form input,.contact-form textarea{width:100%;padding:.6rem;border:1px solid #ddd;border-radius:6px;margin-top:.25rem;margin-bottom:1rem}
+.contact-form label{font-weight:600}
+.contact-info{background:var(--card);padding:1rem;border-radius:8px}
+.form-message{margin-top:.6rem}
+.form-message.error{color:#a00}
+
+@media(max-width:800px){
+  .preview-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-page{grid-template-columns:1fr}
+}

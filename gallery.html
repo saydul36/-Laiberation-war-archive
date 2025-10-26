@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Photographs — Liberation War Archive</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="logo">Liberation War Archive</h1>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="gallery.html" class="active">Photographs</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Photographs</h2>
+    <p class="lead">Click any image to view a larger version and read its caption.</p>
+
+    <div class="gallery-grid">
+      <figure>
+        <img src="./image/img-1.png" alt="Soldiers and community" data-caption="Soldiers and civilians, 1971"/>
+        <figcaption>Soldiers and community, 1971</figcaption>
+      </figure>
+
+      <figure>
+        <img src="./image/img-2.png" alt="Rally and procession" data-caption="Public rally, 1971"/>
+        <figcaption>Public rally, 1971</figcaption>
+      </figure>
+
+      <figure>
+        <img src="./image/img-3.png" alt="Historical moment" data-caption="A captured moment"/>
+        <figcaption>A captured moment</figcaption>
+      </figure>
+
+      <figure>
+        <img src="./image/img-4.png" alt="Leaders" data-caption="Leaders meeting"/>
+        <figcaption>Laiberation archive</figcaption>
+      </figure>
+
+      <figure>
+        <img src="./image/img-5.png" alt="Archival document" data-caption="Handwritten note"/>
+        <figcaption>Handwritten note</figcaption>
+      </figure>
+
+      <figure>
+        <img src="./image/img-6.png" alt="Soldiers" data-caption="Field scene"/>
+        <figcaption>Field scene</figcaption>
+      </figure>
+      
+      <figure>
+        <img src="./image/img-7.png" alt="Chess board" data-caption="Archival photograph"/>
+        <figcaption>Archival photograph</figcaption>
+      </figure>
+    </div>
+
+    <div id="lightbox" class="lightbox" aria-hidden="true">
+      <button class="lb-close" aria-label="close">×</button>
+      <img class="lb-image" alt=""/>
+      <p class="lb-caption"></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© Liberation War Archive — Built by Saydul Muntasir</small>
+      <nav class="foot-nav">
+        <a href="index.html">Home</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Simple lightbox
+    (function(){
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = lightbox.querySelector('.lb-image');
+      const lbCaption = lightbox.querySelector('.lb-caption');
+      const close = lightbox.querySelector('.lb-close');
+      document.querySelectorAll('.gallery-grid img').forEach(img=>{
+        img.addEventListener('click', ()=>{
+          lbImg.src = img.src;
+          lbImg.alt = img.alt || '';
+          lbCaption.textContent = img.dataset.caption || '';
+          lightbox.classList.add('open');
+          lightbox.setAttribute('aria-hidden','false');
+        });
+      });
+      close.addEventListener('click', ()=>{
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden','true');
+      });
+      lightbox.addEventListener('click', e=>{
+        if(e.target===lightbox) { close.click(); }
+      });
+      document.addEventListener('keydown', e=>{ if(e.key==='Escape') close.click(); });
+    })();
+  </script>
+</body>
+</html>

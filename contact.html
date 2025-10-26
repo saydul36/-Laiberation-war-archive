@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — Liberation War Archive</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="logo">Liberation War Archive</h1>
+      <nav class="main-nav">
+        <a href="index.html">Home</a>
+        <a href="gallery.html">Photographs</a>
+        <a href="contact.html" class="active">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container contact-page">
+    <h2>Contact & Contribute</h2>
+    <p class="lead">Share photos, stories, or corrections. We welcome contributions — please include as much context as you can.</p>
+
+    <form id="contactForm" class="contact-form" novalidate>
+      <label for="name">Your name</label>
+      <input id="name" name="name" required />
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required />
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="6" required></textarea>
+
+      <label for="file">Attach photo (optional)</label>
+      <input id="file" name="file" type="file" accept="image/*" />
+
+      <button type="submit" class="btn">Send</button>
+      <p id="formMessage" class="form-message" aria-live="polite"></p>
+    </form>
+
+    <aside class="contact-info">
+      <h3>Other ways to help</h3>
+      <ul>
+        <li>Donate scanned photographs with descriptions.</li>
+        <li>Volunteer to help transcribe captions.</li>
+        <li>Share the archive with your community.</li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>© Liberation War Archive — Built by Saydul Muntasir</small>
+      <nav class="foot-nav">
+        <a href="index.html">Home</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const form = document.getElementById('contactForm');
+      const msg = document.getElementById('formMessage');
+      form.addEventListener('submit', e=>{
+        e.preventDefault();
+        const data = new FormData(form);
+        // Basic client-side validation
+        if(!data.get('name') || !data.get('email') || !data.get('message')){
+          msg.textContent = 'Please fill all required fields.';
+          msg.classList.add('error');
+          return;
+        }
+        // Simulate successful submission
+        msg.classList.remove('error');
+        msg.textContent = 'Thank you — your message has been received. (Client-side demo)';
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>
